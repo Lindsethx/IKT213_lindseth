@@ -1,4 +1,5 @@
 import cv2
+from pathlib import Path
 
 
 def print_image_information(image):
@@ -12,7 +13,8 @@ def print_image_information(image):
 
 
 def main():
-    image = cv2.imread("iris-1.jpg")
+    image_file = Path(__file__).parent / "iris-1.jpg"
+    image = cv2.imread(str(image_file))
     print_image_information(image)
 
 

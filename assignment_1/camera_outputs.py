@@ -1,4 +1,5 @@
 import cv2
+from pathlib import Path
 
 
 def save_camera_information():
@@ -10,7 +11,9 @@ def save_camera_information():
 
     camera.release()
 
-    with open("camera_outputs.txt", "w") as file:
+    output_file = Path(__file__).parent / "solutions" / "camera_outputs.txt"
+
+    with open(output_file, "w") as file:
         file.write(f"fps: {fps}\n")
         file.write(f"height: {height}\n")
         file.write(f"width: {width}\n")
